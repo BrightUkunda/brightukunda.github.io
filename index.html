@@ -9,37 +9,38 @@
 <meta name="theme-color" content="#24220F" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
-<title>Bright Ukunda · Campaña 2027</title>
+<title>Bright Ukunda: Campaña 2027</title>
 <meta name="description" content="Bright Ukunda financia la educación de cuatro niños en Kenia para que puedan llegar a la universidad y tengan un buen futuro.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Bright Ukunda · Campaña 2027">
+<meta property="og:title" content="Bright Ukunda: Campaña 2027">
 <meta property="og:site_name" content="Bright Ukunda">
 <meta property="og:description" content="Bright Ukunda financia la educación de cuatro niños en Kenia para que puedan llegar a la universidad y tengan un buen futuro.">
 <style>
 /* Tipografía: Instrument Serif (licencia OFL, alojada aquí). Si el visitante tiene instalada PP Editorial New, se usa esa. */
 @font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;size-adjust:112%;src:url(fonts/InstrumentSerif-Regular.woff2) format("woff2")}
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;size-adjust:112%;src:url(fonts/InstrumentSerif-Italic.woff2) format("woff2")}
-/* Paleta: soft sand #F0E5DB · mocha green #474329 · rojo vivo #D91E18 */
+/* Paleta: soft sand #F0E5DB, mocha green #474329, red orange #F42902 */
 :root{
   --sand-50:#FAF5EF;--sand-100:#F6EEE5;--sand-200:#F0E5DB;--sand-300:#E4D5C5;--sand-400:#D2BDA7;
   --moss:#474329;--moss-5:#7A7650;--moss-3:#A6A27F;--moss-1:#DAD7C0;
   --bg:#F0E5DB;--bg2:#E4D5C5;--surface:#F8F2EA;--ink:#2D2A17;--mute:#625D3C;--line:rgba(71,67,41,.18);
-  --head:#474329;--deep:#474329;--terra:#D91E18;--terra-t:#C71A16;--green:#474329;--sun:#D2BDA7;--hi:#FF7A66;
-  --btn-bg:#D91E18;--btn-fg:#FFF8F0;--glass:rgba(240,229,219,.86);
+  --head:#474329;--deep:#474329;--terra:#F42902;--terra-t:#C81F00;--green:#474329;--sun:#D2BDA7;--hi:#FF7A5C;
+  --btn-bg:#F42902;--btn-fg:#FFFFFF;--glass:rgba(240,229,219,.86);
   --ok-bg:#DAD7C0;--ok-fg:#3A3720;--warn-bg:#F7D6CF;--warn-fg:#9E1410;
-  --blob:#DAD7C0;--shadow:0 10px 26px rgba(46,43,22,.14);--chip:#E4D5C5;
+  --blob:#DAD7C0;--lines:url(img/relieve-lineas.svg);--relief-o:1;--shadow:0 10px 26px rgba(46,43,22,.14);--chip:#E4D5C5;
   --b1:#E4D5C5;--b2:#DAD7C0;--b3:#474329;
-  --paper:#FBF7F1;--paper-ink:#2D2A17;--paper-head:#474329;--paper-accent:#C71A16;--paper-mute:#625D3C;
+  --paper:#FBF7F1;--paper-ink:#2D2A17;--paper-head:#474329;--paper-accent:#C81F00;--paper-mute:#625D3C;
   --cream:#F6EEE5;
+  --grain:url(img/grano.png);--shade:url(img/relieve-sombra.webp);--deep-rgb:71,67,41;
   --font:"PP Editorial New","Editorial New","Instrument Serif",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#24220F;--bg2:#2F2C19;--surface:#33301C;--ink:#F0E5DB;--mute:#BDB798;--line:rgba(240,229,219,.17);
-  --head:#F6EEE5;--deep:#474329;--terra:#EC3128;--terra-t:#FF7A66;--green:#8D8960;--sun:#6E6A47;--hi:#FF7A66;
-  --btn-bg:#DD2219;--btn-fg:#FFF8F0;--glass:rgba(36,34,15,.86);
+  --head:#F6EEE5;--deep:#474329;--terra:#F42902;--terra-t:#FF7A5C;--green:#8D8960;--sun:#6E6A47;--hi:#FF7A5C;
+  --btn-bg:#F42902;--btn-fg:#FFFFFF;--glass:rgba(36,34,15,.86);
   --ok-bg:rgba(166,162,127,.2);--ok-fg:#E4E1C8;--warn-bg:rgba(255,122,102,.16);--warn-fg:#FFBFB3;
-  --blob:rgba(166,162,127,.14);--shadow:0 14px 32px rgba(0,0,0,.42);--chip:rgba(240,229,219,.1);
+  --blob:rgba(166,162,127,.14);--lines:url(img/relieve-lineas-claro.svg);--relief-o:.55;--shadow:0 14px 32px rgba(0,0,0,.42);--chip:rgba(240,229,219,.1);
   --b1:rgba(240,229,219,.08);--b2:rgba(166,162,127,.2);--b3:#6E6A47;
   --paper:#F0E5DB;
 }}
@@ -47,8 +48,11 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 html.lock,html.lock body{overflow:hidden}
 body{font-family:var(--font);font-weight:400;font-size:20px;line-height:1.45;letter-spacing:0;font-synthesis:none;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:var(--bg) var(--grain)}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--relief-o,1);background:var(--lines) center/cover no-repeat,var(--shade) center/cover no-repeat}
 h1,h2,h3,b,strong,button,input{font-family:var(--font);font-weight:400}
-em{font-style:italic;font-weight:400;color:var(--terra-t)}
+em{font-style:italic;font-weight:400;color:var(--terra)}
+.kk{font-style:italic;margin-left:.3em}
 .mission em,.sl.dark em,.cover em,.donate em,.card.dark em{color:var(--hi)}
 button{font-size:inherit;color:inherit;cursor:pointer;border:0;background:none}
 a{color:inherit}
@@ -94,8 +98,8 @@ h1 .hl{color:var(--terra);font-style:italic}
 .stat b{display:block;font-size:42px;line-height:1.05;letter-spacing:-.015em;color:var(--head);font-variant-numeric:tabular-nums}
 .stat span{font-size:17px;color:var(--mute)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{font-size:22px;display:inline-flex;align-items:center;gap:10px;background:var(--btn-bg);color:var(--btn-fg);padding:15px 28px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(217,30,24,.28);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .3s;will-change:transform}
-.btn:hover{box-shadow:0 14px 30px rgba(217,30,24,.36)}
+.btn{font-size:24px;display:inline-flex;align-items:center;gap:10px;background:var(--btn-bg);color:var(--btn-fg);padding:15px 28px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(244,41,2,.30);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .3s;will-change:transform}
+.btn:hover{box-shadow:0 14px 30px rgba(244,41,2,.38)}
 .btn.ghost{background:transparent;color:var(--head);box-shadow:inset 0 0 0 2px var(--head)}
 .btn.sun{margin-top:18px}
 .hero-art{position:relative;aspect-ratio:1/1.36}
@@ -124,7 +128,7 @@ h1 .hl{color:var(--terra);font-style:italic}
 .sec .sub{max-width:660px;margin:-14px 0 30px;color:var(--mute);font-size:22px}
 
 /* misión */
-.mission{background:var(--deep);color:var(--cream);position:relative;overflow:hidden;isolation:isolate}
+.mission{--fade:clamp(150px,21vw,320px);padding-top:calc(var(--fade) + clamp(8px,2vw,28px));padding-bottom:calc(var(--fade) + clamp(8px,2vw,28px));background:var(--deep);background:var(--grain),url(img/relieve-lineas-claro.svg) center/cover no-repeat fixed,linear-gradient(to bottom,rgba(var(--deep-rgb),0) 0,rgba(var(--deep-rgb),0.028) calc(var(--fade)*0.1),rgba(var(--deep-rgb),0.104) calc(var(--fade)*0.2),rgba(var(--deep-rgb),0.216) calc(var(--fade)*0.3),rgba(var(--deep-rgb),0.352) calc(var(--fade)*0.4),rgba(var(--deep-rgb),0.5) calc(var(--fade)*0.5),rgba(var(--deep-rgb),0.648) calc(var(--fade)*0.6),rgba(var(--deep-rgb),0.784) calc(var(--fade)*0.7),rgba(var(--deep-rgb),0.896) calc(var(--fade)*0.8),rgba(var(--deep-rgb),0.972) calc(var(--fade)*0.9),rgba(var(--deep-rgb),1) var(--fade),rgba(var(--deep-rgb),1) calc(100% - var(--fade)),rgba(var(--deep-rgb),0.972) calc(100% - var(--fade) + var(--fade)*0.1),rgba(var(--deep-rgb),0.896) calc(100% - var(--fade) + var(--fade)*0.2),rgba(var(--deep-rgb),0.784) calc(100% - var(--fade) + var(--fade)*0.3),rgba(var(--deep-rgb),0.648) calc(100% - var(--fade) + var(--fade)*0.4),rgba(var(--deep-rgb),0.5) calc(100% - var(--fade) + var(--fade)*0.5),rgba(var(--deep-rgb),0.352) calc(100% - var(--fade) + var(--fade)*0.6),rgba(var(--deep-rgb),0.216) calc(100% - var(--fade) + var(--fade)*0.7),rgba(var(--deep-rgb),0.104) calc(100% - var(--fade) + var(--fade)*0.8),rgba(var(--deep-rgb),0.028) calc(100% - var(--fade) + var(--fade)*0.9),rgba(var(--deep-rgb),0) 100%);color:var(--cream);position:relative;overflow:hidden;isolation:isolate}
 .mission::before{content:'';position:absolute;z-index:-1;width:clamp(260px,40vw,520px);aspect-ratio:1;border-radius:50%;background:var(--sand-400);opacity:.12;right:-8%;top:-18%}
 .mission .kick{color:var(--sand-400)} .mission .kick::before{background:var(--hi)}
 .mission h2{color:var(--cream);margin-bottom:18px}
@@ -139,7 +143,7 @@ h1 .hl{color:var(--terra);font-style:italic}
 /* nuestra historia */
 .hist{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(26px,5vw,64px);align-items:start}
 .us-wrap{position:sticky;top:104px}
-.us{margin:0;background:var(--moss);color:var(--cream);border-radius:28px;overflow:hidden;box-shadow:var(--shadow);
+.us{margin:0;background:var(--grain),var(--moss);color:var(--cream);border-radius:28px;overflow:hidden;box-shadow:var(--shadow);
   transform:perspective(1000px) rotateX(calc(var(--ry,0)*-4deg)) rotateY(calc(var(--rx,0)*4deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .us.live{transition:transform .08s linear}
 .us blockquote{border:0;padding:clamp(24px,3vw,34px) clamp(22px,3vw,32px) 12px;font-size:clamp(32px,3.6vw,46px);line-height:1.05;letter-spacing:-.015em;color:var(--cream)}
@@ -153,7 +157,7 @@ h1 .hl{color:var(--terra);font-style:italic}
 .step .yr{display:inline-block;background:var(--chip);color:var(--terra-t);padding:5px 13px;border-radius:999px;font-size:17px;line-height:1.2;margin-bottom:10px}
 .step h3{font-size:clamp(30px,3.2vw,38px);line-height:1.05;letter-spacing:-.015em;color:var(--head);margin-bottom:10px}
 .step p+p{margin-top:10px}
-.eur{font-size:1.45em;line-height:1;font-style:italic;letter-spacing:-.015em;color:var(--terra-t);white-space:nowrap;font-variant-numeric:tabular-nums}
+.eur{font-size:1.45em;line-height:1;font-style:italic;letter-spacing:-.015em;color:var(--terra);white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:860px){.hist{grid-template-columns:1fr}.us-wrap{position:static}}
 
 /* tarjetas tipo foto pegada */
@@ -185,7 +189,7 @@ h1 .hl{color:var(--terra);font-style:italic}
 /* línea temporal */
 .tl{background:var(--surface);border-radius:24px;padding:clamp(20px,3.4vw,40px);box-shadow:var(--shadow)}
 .tl-head{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
-.year{font-size:clamp(66px,9.5vw,110px);line-height:1;letter-spacing:-.015em;color:var(--terra-t);font-variant-numeric:tabular-nums}
+.year{font-size:clamp(66px,9.5vw,110px);line-height:1;letter-spacing:-.015em;color:var(--terra);font-variant-numeric:tabular-nums}
 .year small{display:block;font-size:19px;letter-spacing:0;color:var(--mute);margin-bottom:4px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .yc{padding:8px 15px;border-radius:999px;background:var(--chip);font-size:18px;transition:background .2s,color .2s,transform .2s}
@@ -222,7 +226,7 @@ h1 .hl{color:var(--terra);font-style:italic}
 .hc:hover{transform:translateY(-6px)}
 .hc .ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--moss);color:var(--sand-100);margin-bottom:16px}
 .hc .lab{font-size:32px;line-height:1.05;letter-spacing:-.015em;color:var(--head);margin-bottom:8px}
-.donate{margin-top:22px;background:var(--moss);color:var(--cream);border-radius:24px;padding:clamp(24px,4vw,46px);display:grid;grid-template-columns:1fr 1.25fr;gap:28px;align-items:center;scroll-margin-top:90px}
+.donate{margin-top:22px;background:var(--grain),var(--moss);color:var(--cream);border-radius:24px;padding:clamp(24px,4vw,46px);display:grid;grid-template-columns:1fr 1.25fr;gap:28px;align-items:center;scroll-margin-top:90px}
 .donate .kick{color:var(--sand-400)} .donate .kick::before{background:var(--hi)}
 .donate h3{font-size:clamp(38px,4.6vw,60px);line-height:1;letter-spacing:-.015em;margin:10px 0}
 .donate p{font-size:21px;opacity:.95}
@@ -233,7 +237,7 @@ h1 .hl{color:var(--terra);font-style:italic}
 .who2{display:flex;flex-direction:column;min-width:0}
 .ct-list .bz{font-size:16px;line-height:1.2;color:#625D3C}
 .ct-list .nm{font-size:26px;line-height:1.2;letter-spacing:-.02em}
-.ct-list .tel{font-size:22px;line-height:1.3;color:#C71A16;font-variant-numeric:tabular-nums;user-select:all}
+.ct-list .tel{font-size:22px;line-height:1.3;color:#C81F00;font-variant-numeric:tabular-nums;user-select:all}
 .copy{flex:none;background:var(--moss);color:var(--sand-50);padding:11px 18px;border-radius:999px;font-size:18px;transition:background .2s,transform .2s,color .2s}
 .copy:hover{transform:scale(1.05)}
 .copy.done{background:var(--terra);color:var(--btn-fg)}
@@ -248,7 +252,7 @@ footer{padding:44px 0 calc(56px + env(safe-area-inset-bottom));color:var(--mute)
 .legal p+p{margin-top:5px}
 
 /* ---------- historias ---------- */
-.story{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;overscroll-behavior:contain;
+.story{position:fixed;inset:0;z-index:100;background:var(--lines) center/cover no-repeat,var(--shade) center/cover no-repeat,var(--grain),var(--bg);display:flex;flex-direction:column;overscroll-behavior:contain;
   clip-path:circle(0px at var(--ox,50%) var(--oy,50%));transition:clip-path .75s cubic-bezier(.65,0,.25,1)}
 .story.open{clip-path:circle(160vmax at var(--ox,50%) var(--oy,50%))}
 .story[hidden]{display:none}
@@ -298,7 +302,7 @@ blockquote cite{display:block;font-size:19px;font-style:normal;color:var(--terra
 .sl.on .bar i{width:var(--w)}
 .pn{font-size:19px;line-height:1.3}
 .tag{display:inline-block;background:var(--terra);color:var(--btn-fg);padding:2px 10px;border-radius:999px;font-size:16px;line-height:1.4;margin-left:8px;vertical-align:2px;letter-spacing:0;white-space:nowrap}
-.sl.cover{padding:0;background:var(--deep);color:var(--cream);align-items:stretch;overflow:hidden}
+.sl.cover{padding:0;background:var(--grain),var(--deep);color:var(--cream);align-items:stretch;overflow:hidden}
 .sl.cover::before{display:none}
 .cimg{flex:0 0 52%;margin:0;position:relative;overflow:hidden}
 .cimg img{position:absolute;inset:-5%;width:110%;height:110%;max-width:none;object-fit:cover;object-position:var(--pos);scale:1.04;transform:translate3d(calc(var(--mx,0)*-22px + var(--o,0)*-90px),calc(var(--my,0)*-16px),0);animation:kb 16s ease-in-out infinite alternate}
@@ -310,6 +314,7 @@ blockquote cite{display:block;font-size:19px;font-style:normal;color:var(--terra
 .big{font-size:clamp(80px,12vw,180px);line-height:.9;font-style:italic;margin-top:8px;letter-spacing:-.015em}
 .meta{font-size:24px;opacity:.92;margin-top:12px}
 .tease{margin-top:26px;font-size:27px;border-top:2px solid rgba(255,241,214,.28);padding-top:20px;max-width:440px} .tease b{color:var(--hi);font-style:italic}
+.meta .kk{color:var(--hi)}
 .swipe{margin-top:22px;font-size:19px;opacity:.85;display:flex;align-items:center;gap:12px}
 .swipe i{font-style:normal;animation:nudge 1.5s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateX(9px)}}
@@ -332,7 +337,7 @@ blockquote cite{display:block;font-size:19px;font-style:normal;color:var(--terra
 .dream{font-size:clamp(50px,8vw,100px);line-height:.98;font-style:italic;letter-spacing:-.015em;color:var(--terra);margin:14px 0 22px}
 .why{font-size:24px;margin-bottom:26px}
 .card.c{border-left:0;border-top:6px solid var(--terra);text-align:left}
-.sl.dark{background:var(--deep);color:var(--cream)} .sl.dark::before{opacity:.18;background:var(--sand-400)}
+.sl.dark{background:var(--grain),var(--deep);color:var(--cream)} .sl.dark::before{opacity:.18;background:var(--sand-400)}
 .sl.dark p{font-size:24px;margin-bottom:14px} .lt{color:var(--cream)!important} .yy{color:var(--hi);font-style:italic}
 .ctrl{display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 12px max(14px,env(safe-area-inset-bottom));position:relative}
 .ctrl .prev,.ctrl .next{width:48px;height:48px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow);font-size:20px;color:var(--head);transition:transform .2s}
@@ -374,7 +379,7 @@ blockquote cite{display:block;font-size:19px;font-style:normal;color:var(--terra
   </div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="kick reveal">Bright Ukunda · Campaña 2027</p>
+      <p class="kick reveal">Bright Ukunda <i class="kk">Campaña 2027</i></p>
       <h1 id="h1">Ayúdanos a que estos niños vayan a la universidad</h1>
       <p class="lead reveal" style="--d:.45s">En Bright Ukunda queremos financiar la educación de cuatro niños en Kenia para que puedan llegar a la universidad y tener un buen futuro.</p>
       <div class="stats reveal" style="--d:.6s">
@@ -382,7 +387,7 @@ blockquote cite{display:block;font-size:19px;font-style:normal;color:var(--terra
         <div class="stat"><b>Kenia</b><span>país</span></div>
         <div class="stat"><b data-count="2027" data-from="2000" data-dur="1600">2027</b><span>curso que financiamos</span></div>
       </div>
-      <div class="btns reveal" style="--d:.75s"><a class="btn mag" href="#donar">Haz un Bizum <span aria-hidden="true">→</span></a><a class="btn ghost mag" href="#ninos">Conoce a los niños <span aria-hidden="true">↓</span></a></div>
+      <div class="btns reveal" style="--d:.75s"><a class="btn mag" href="#donar">Haz un Bizum</a><a class="btn ghost mag" href="#ninos">Conoce a los niños</a></div>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="par p1" data-d="1.1" data-s="-.04"><figure class="polaroid" style="--r:-4deg;--pos:33% 22%"><div class="pimg"><img data-img="fred" alt=""></div><figcaption>Fred</figcaption></figure></div>
@@ -519,7 +524,7 @@ const IMG={fred:"img/fred.jpg",fatuma:"img/fatuma.jpg",natasha:"img/natasha.jpg"
 
 const KIDS=[
  {id:'fred',name:'Fred',age:14,color:'#5C5836',img:'fred',pos:'33% 22%',g27:8,
-  want:'Quiere ser farmacéutico o técnico de laboratorio clínico',grade:'Grado 8 en 2027 · 5 años por delante',
+  want:'Quiere ser farmacéutico o técnico de laboratorio clínico',grade:'Grado 8 en 2027<br>5 años por delante',
   slides:[
    {t:'cover',tease:'Quiere ser <b>farmacéutico o técnico de laboratorio clínico</b>'},
    {t:'who',h:'14 años y muchas <em>ganas de aprender</em>',grid:[['Ahora','Grado 7'],['El año que viene','Grado 8 en 2027']],school:['Colegio','Vision Noor Academy (Tiwi, Kenia)'],
@@ -536,8 +541,8 @@ const KIDS=[
      quote:['“Fred es listo. Si tiene un buen apoyo y una buena base, puede llegar muy lejos.”','— Su padre']},
    {t:'cta',years:5}
   ]},
- {id:'fatuma',name:'Fatuma',age:15,color:'#D91E18',img:'fatuma',pos:'46% 24%',g27:10,
-  want:'Quiere ser médica',grade:'Grado 10 en 2027 · 3 años por delante',
+ {id:'fatuma',name:'Fatuma',age:15,color:'#F42902',img:'fatuma',pos:'46% 24%',g27:10,
+  want:'Quiere ser médica',grade:'Grado 10 en 2027<br>3 años por delante',
   slides:[
    {t:'cover',tease:'Quiere ser <b>médica</b>'},
    {t:'who',h:'15 años y muchas <em>ganas de aprender</em>',grid:[['Ahora','Grado 9'],['El año que viene','Grado 10 en 2027']],school:['Colegio','Senior school en Kenia'],
@@ -575,7 +580,7 @@ const KIDS=[
    {t:'cta'}
   ]},
  {id:'bilal',name:'Bilal',age:16,color:'#A58A6D',img:'bilal',pos:'47% 20%',g27:11,
-  want:'Su madre cría sola a cinco hijos',grade:'Grado 11 en 2027 · 2 años por delante',
+  want:'Su madre cría sola a cinco hijos',grade:'Grado 11 en 2027<br>2 años por delante',
   slides:[
    {t:'cover',tease:'Pasa al <b>grado 11</b> el año que viene'},
    {t:'who',h:'16 años y pasa al <em>grado 11</em>',grid:[['El año que viene','Grado 11 en 2027'],['Etapa','Secundaria superior']],
@@ -737,7 +742,7 @@ cover:(k,s)=>`<section class="sl cover" aria-label="Portada">${k.img
   ?`<figure class="cimg" style="--pos:${k.pos}"><img src="${IMG[k.img]}" alt="${k.name}"></figure>`
   :`<figure class="cimg noimg" style="--c:${k.color}" aria-hidden="true"><span class="binit2">${k.name[0]}</span></figure>`}<div class="ov">
   <div class="kick y pop">Bright Ukunda</div><div class="pre pop">Te presentamos a</div><div class="big pop">${k.name}</div>
-  <div class="meta pop">${k.age} años · Kenia</div><div class="tease pop">${s.tease}</div>
+  <div class="meta pop">${k.age} años <i class="kk">Kenia</i></div><div class="tease pop">${s.tease}</div>
   <div class="swipe pop"><span>Desliza</span><i>→</i></div></div></section>`,
 who:(k,s)=>`<section class="sl" data-bg="sun"><div class="inner"><div class="kick pop">Quién es ${k.name}</div><h2 class="pop">${s.h}</h2>
   ${s.grid?`<div class="grid2 pop">${s.grid.map(c=>`<div class="card"><div class="lab">${c[0]}</div><div class="val${c[2]?' sm':''}">${c[1]}</div></div>`).join('')}</div>`:''}
@@ -767,7 +772,7 @@ dream:(k,s)=>`<section class="sl" data-bg="sun"><div class="inner c"><div class=
 cta:(k,s)=>`<section class="sl dark"><div class="inner"><div class="kick y pop">¿Nos echas una mano?</div><h2 class="lt pop">Que <em>${k.name}</em> siga en el cole</h2>
   <p class="pop">Con lo que reunimos entre todos financiamos su educación del año que viene.</p>
   <p class="pop">${s.years?`Le quedan <b class="yy"><span data-count="${s.years}">${s.years}</span> años</b> de cole. `:''}Cada aportación cuenta.</p>
-  <a class="btn sun mag pop" href="#donar" data-help>Haz un Bizum <span aria-hidden="true">→</span></a></div></section>`
+  <a class="btn sun mag pop" href="#donar" data-help>Haz un Bizum</a></div></section>`
 };
 function render(k){
   deck.innerHTML=k.slides.map(s=>S[s.t](k,s)).join('');
